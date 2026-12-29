@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Môi trường ảo & bí mật
+.venv/
+venv/
+.env
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Cache, log
+*.log
+logs/
+.cache/
+
+# Model và dữ liệu dung lượng lớn
+models/
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.npy
+*.npz
+*.faiss
+*.index
+*.pkl
+*.parquet
+data/raw/
+data/processed/
+
+# Kết quả thực nghiệm sinh tự động (giữ lại .gitkeep)
+evaluation/results/*
+!evaluation/results/.gitkeep
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

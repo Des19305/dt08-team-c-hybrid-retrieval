@@ -1,0 +1,8 @@
+numpy>=1.26
+networkx>=3.2
+pydantic>=2.5
+pyyaml>=6.0
+rank-bm25>=0.2.2
+# Chỉ cần khi dùng Dense Retrieval với model thật (tải model lúc chạy, không phải lúc import).
+sentence-transformers>=2.7
+pytest>=8.0

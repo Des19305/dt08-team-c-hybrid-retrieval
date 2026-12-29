@@ -1,0 +1,26 @@
+# Cấu hình mặc định cho pipeline truy hồi (Level 1).
+# Lưu ý: file này CHƯA được code tự động nạp; các giá trị là tham số khuyến nghị cho constructor.
+
+top_k: 5                  # Số chunk cuối cùng trả về cho Tutor Agent
+candidate_k: 20           # Số ứng viên lấy từ mỗi retriever trước khi hợp nhất
+
+bm25:
+  k1: 1.5                 # Độ bão hoà tần suất từ (thường 1.2–2.0)
+  b: 0.75                 # Mức chuẩn hoá theo độ dài tài liệu (0–1)
+
+dense:
+  enabled: true           # false = chỉ dùng BM25
+  model_name: paraphrase-multilingual-MiniLM-L12-v2  # Model gợi ý, cần đánh giá lại cho tiếng Việt
+  normalize: true         # Chuẩn hoá L2 để dùng cosine similarity
+
+rrf:
+  k: 60                   # Hằng số làm mượt của RRF
+
+graph_expansion:
+  enabled: true           # Mở rộng kỹ năng tiên quyết khi include_prerequisites = true
+  depth: 1                # Độ sâu mở rộng (1 hoặc 2)
+  max_nodes: 5            # Giới hạn số khái niệm tiên quyết trả về
+
+data:
+  knowledge_cards_path: data/knowledge_cards.json   # Do nhóm A cung cấp (chưa có)
+  graph_path: data/vn_math_kg.graphml               # Do nhóm B cung cấp (chưa có)
