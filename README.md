@@ -19,6 +19,103 @@ Repository này chứa phần việc của **Tiểu nhóm C**: tầng truy hồi
 - Nguyễn Trọng Hiển Long
 - Nguyễn Chí Hoàng Tú
 
+### 3.1. Phân công công việc và trách nhiệm thành viên
+
+> **Lưu ý:** Đây là **phương án phân công dự kiến ban đầu**, chưa phải phân công chính thức cuối cùng. Cần hai thành viên thảo luận và xác nhận. Các nhiệm vụ dưới đây mới chỉ được **phân công**, chưa được ghi nhận là đã hoàn thành (xem trạng thái thực tế ở mục 11).
+
+#### Nguyễn Trọng Hiển Long – Phụ trách Sparse Retrieval và Fusion
+
+**A. BM25 Sparse Retrieval**
+- Hoàn thiện module [`src/retrieval/bm25_retriever.py`](src/retrieval/bm25_retriever.py).
+- Nghiên cứu và lựa chọn phương pháp tokenization phù hợp với tiếng Việt.
+- Xử lý corpus kiến thức Toán THCS và truy vấn đầu vào.
+- Kiểm thử và đánh giá chất lượng truy hồi BM25.
+
+**B. Reciprocal Rank Fusion (RRF)**
+- Hoàn thiện module [`src/retrieval/rrf_fusion.py`](src/retrieval/rrf_fusion.py).
+- Kết hợp kết quả từ BM25 và Dense Retrieval.
+- Xử lý document xuất hiện trong nhiều danh sách kết quả.
+- Nghiên cứu tham số RRF và số lượng kết quả phù hợp.
+
+**C. Tích hợp hệ thống**
+- Phụ trách đầu mối tích hợp các thành phần retrieval vào pipeline chung.
+- Phối hợp với Hoàng Tú hoàn thiện [`src/retriever_api.py`](src/retriever_api.py).
+- Viết unit test cho BM25 và RRF.
+- Phối hợp kiểm thử toàn bộ pipeline.
+
+#### Nguyễn Chí Hoàng Tú – Phụ trách Dense Retrieval và Prerequisite Graph Expansion
+
+**A. Dense Retrieval**
+- Hoàn thiện module [`src/retrieval/dense_retriever.py`](src/retrieval/dense_retriever.py).
+- Nghiên cứu và lựa chọn embedding model phù hợp với tiếng Việt và nội dung Toán THCS.
+- Xây dựng cơ chế embedding cho query và documents.
+- Triển khai hoặc hoàn thiện tìm kiếm dựa trên cosine similarity.
+- Nghiên cứu cơ chế lưu và nạp vector index.
+- Viết unit test cho Dense Retrieval.
+
+**B. Prerequisite Graph Expansion**
+- Hoàn thiện module [`src/graph/prerequisite_expansion.py`](src/graph/prerequisite_expansion.py).
+- Nghiên cứu và xử lý đồ thị tiên quyết từ `vn_math_kg.graphml` do Tiểu nhóm B cung cấp.
+- Triển khai mở rộng đồ thị tiên quyết 1–2 bước.
+- Xử lý node trùng lặp, vòng lặp và giới hạn số lượng node mở rộng.
+- Kiểm thử kết quả mở rộng đồ thị.
+
+**C. Tích hợp hệ thống**
+- Phối hợp với Long đưa Dense Retrieval và Graph Expansion vào pipeline chung.
+- Phối hợp với Tiểu nhóm B để thống nhất schema và chiều quan hệ của đồ thị tiên quyết.
+- Hỗ trợ kiểm thử integration test.
+
+#### Công việc chung của hai thành viên
+
+1. Thống nhất Input/Output Contract giữa các module (xem [docs/api_contract.md](docs/api_contract.md)).
+2. Thống nhất định dạng document và dữ liệu đầu vào.
+3. Phối hợp tích hợp pipeline theo luồng xử lý:
+
+```text
+User Query
+    |
+    v
+Text Processing
+    |
+    +-----------------------+
+    |                       |
+    v                       v
+BM25 Retrieval        Dense Retrieval
+    |                       |
+    +-----------+-----------+
+                |
+                v
+          RRF Fusion
+                |
+                v
+      Prerequisite Graph
+          Expansion
+                |
+                v
+       Retrieved Results
+                |
+                v
+       Retriever API
+```
+
+4. Cùng thực hiện integration test.
+5. Cùng đánh giá hệ thống bằng Recall@K, MRR@K và nDCG@K.
+6. Cùng cập nhật tài liệu kỹ thuật.
+7. Cùng phối hợp bàn giao module cho Tiểu nhóm D.
+
+#### Bảng phân công module (dự kiến)
+
+| Module/File | Người phụ trách chính | Trách nhiệm phối hợp |
+|---|---|---|
+| `bm25_retriever.py` | Nguyễn Trọng Hiển Long | Hoàng Tú |
+| `rrf_fusion.py` | Nguyễn Trọng Hiển Long | Hoàng Tú |
+| `dense_retriever.py` | Nguyễn Chí Hoàng Tú | Long |
+| `prerequisite_expansion.py` | Nguyễn Chí Hoàng Tú | Long |
+| `retriever_api.py` | Nguyễn Trọng Hiển Long | Hoàng Tú |
+| `text_processing.py` | Cả hai | Cả hai |
+| `tests/` | Mỗi người phụ trách module của mình | Cả hai |
+| `evaluation/` | Cả hai | Cả hai |
+
 ## 4. Mục tiêu Level 1
 
 Hoàn thành pipeline cơ bản chạy được đầu-cuối (BM25 + Dense + RRF + mở rộng tiên quyết) và API đúng hợp đồng, kịp hạn nộp **14/01/2027**. Reranking và các tính năng nâng cao nằm ngoài phạm vi hiện tại.
