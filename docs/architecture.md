@@ -11,13 +11,18 @@ Tiểu nhóm C chịu trách nhiệm tầng **truy hồi (retrieval)** của h�
 
 ## 2. Luồng dữ liệu
 
+Kiến trúc tách rõ dữ liệu nguồn (External Schema) khỏi schema nội bộ (Canonical Internal Schema) thông qua tầng Adapter:
+
 ```text
-Query -> Text Processing -> BM25  ─┐
-                         -> Dense ─┴-> RRF -> Prerequisite Expansion -> Response
+External Knowledge Cards -> Card Adapter  -> Canonical Documents -> BM25  ─┐
+                                                                 -> Dense ─┴-> RRF -> Retrieval API
+
+External Graph           -> Graph Adapter -> Canonical Prerequisite Graph -> Prerequisite Expansion -> Retrieval API
 ```
 
 | Thành phần | File | Vai trò | Trạng thái |
 |---|---|---|---|
+| Data Adapters | `src/adapters.py` | Chuyển đổi External Knowledge Cards & External Graph sang Canonical Internal Schema | Đã triển khai Level 1 |
 | Text Processing | `src/utils/text_processing.py` | Chuẩn hoá Unicode/khoảng trắng, kiểm tra query, tách token; giữ ký hiệu toán | Cơ bản |
 | BM25 | `src/retrieval/bm25_retriever.py` | Truy hồi thưa bằng `rank_bm25` | Cơ bản (chưa tinh chỉnh tokenizer tiếng Việt) |
 | Dense | `src/retrieval/dense_retriever.py` | Embedding + cosine similarity, embedder tiêm được, tải model lười | Cơ bản trong bộ nhớ; chưa lưu index, chưa chọn model |
@@ -29,8 +34,8 @@ Query -> Text Processing -> BM25  ─┐
 ## 3. Quyết định thiết kế
 
 - **Không tác dụng phụ khi import**: model và dữ liệu chỉ được tải khi gọi.
-- **Document** là `dict` với tối thiểu `id` (hoặc `chunk_id` ở tầng API) và `content`; mọi metadata được giữ nguyên qua BM25/Dense/RRF. Đề xuất chuẩn hoá Document schema và cơ chế inject retriever chi tiết xem tại [docs/interface_alignment.md](interface_alignment.md) (trạng thái `PENDING` chờ Hoàng Tú xác nhận).
-- **Quy ước cạnh đồ thị**: `A -> B` nghĩa là A là tiên quyết của B.
+- **Tách External Schema và Canonical Internal Schema**: dữ liệu nguồn từ Nhóm A/B đi qua Adapter (`src/adapters.py`) để chuẩn hoá về Canonical Document (`chunk_id`, `content`, `title`, `skill_id`, `curriculum_ref`, `summary` + metadata mở rộng) và Canonical Prerequisite Graph (`skill_id`, `title`, `summary`, cạnh `prerequisite_skill -> target_skill`). Đề xuất đồng bộ sâu hơn ở `types.py` và cơ chế inject retriever xem tại [docs/interface_alignment.md](interface_alignment.md).
+- **Quy ước cạnh nội bộ**: `prerequisite_skill -> target_skill` (Adapter không tự đoán chiều cạnh nguồn; hỗ trợ cấu hình tường minh khi nguồn dùng chiều ngược).
 - **Dense tuỳ chọn trong API**: không truyền `embedder` (hoặc `dense_retriever` theo đề xuất mở rộng) thì chỉ chạy BM25.
 - **`relevance_score`** là điểm RRF (khoảng nhỏ, chỉ có ý nghĩa so sánh thứ hạng), không phải xác suất.
 

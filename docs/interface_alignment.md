@@ -4,7 +4,29 @@
 - **Phạm vi:** Level 1 (hạn 14/01/2027) — Giai đoạn 1 (30/12/2026 – 01/01/2027)
 - **Người lập:** Nguyễn Trọng Hiển Long (BM25, RRF, Pipeline & Retriever API)
 - **Người review / phối hợp chính:** Nguyễn Chí Hoàng Tú (Dense Retrieval, Prerequisite Graph Expansion)
-- **Trạng thái chung:** `PENDING` (chờ xác nhận từ Hoàng Tú và các Tiểu nhóm A, B, D)
+- **Trạng thái chung:** `PROPOSED` / `PENDING` (chờ xác nhận từ Hoàng Tú và thông tin thực tế từ các Tiểu nhóm A, B, D)
+
+### Nguyên tắc kiến trúc 3 tầng (Cập nhật)
+
+Vì các tiểu nhóm A, B, C, D phát triển song song và không có cơ chế bắt buộc bàn giao schema trước, Tiểu nhóm C áp dụng kiến trúc 3 tầng:
+
+```text
+External Data (Nhóm A / Nhóm B) -> Adapter / Normalizer (src/adapters.py) -> Canonical Internal Schema (Nhóm C)
+```
+
+- Nhóm C sở hữu **Canonical Internal Schema** cho Document (`chunk_id`, `content`, `title`, `skill_id`, `curriculum_ref`, `summary`) và Prerequisite Graph (node `{"skill_id", "title", "summary"}`, cạnh `prerequisite_skill -> target_skill`).
+- **Adapter** chịu trách nhiệm ánh xạ, validate và chuẩn hoá dữ liệu nguồn; BM25, Dense, RRF và Retriever API chỉ làm việc trên schema nội bộ ổn định.
+- Không yêu cầu Nhóm A/B sửa schema nguồn và không tự suy đoán schema thực tế của A/B khi chưa có bằng chứng.
+
+### Tóm tắt quyết định nội bộ của Nhóm C và phương án Fallback
+
+| Vấn đề | Quyết định nội bộ của C | Thông tin cần xác minh | Fallback | Trạng thái |
+|---|---|---|---|---|
+| **Card ID** | Canonical dùng `chunk_id` | Schema thực tế A | Hỗ trợ `id` là alias tương thích trong adapter (`normalize_knowledge_card`) | `PROPOSED` / `PENDING` (A) |
+| **Card metadata** | Schema chuẩn của C (`title`, `skill_id`, `curriculum_ref`, `summary` tuỳ chọn) | Trường thực tế A | Chuẩn hoá trường thiếu/`None` thành `""`; bảo toàn metadata mở rộng | `PROPOSED` / `PENDING` (A) |
+| **Graph node ID** | Canonical dùng `skill_id` | Node ID thực tế B | Adapter mapping tường minh (`skill_id_attr` trong `adapt_prerequisite_graph`) | `PROPOSED` / `PENDING` (B) |
+| **Graph edge** | Canonical `prerequisite_skill -> target_skill` | Chiều cạnh thực tế B | Không đoán chiều; cấu hình tường minh qua `edge_direction` | `PROPOSED` / `PENDING` (B) |
+| **Tutor mode** | Validate enum (`remediate_step`, `attempt_switch`, `concept_lookup`) | Hành vi từ D | Chưa thay đổi retrieval behavior ở Level 1 | `PROPOSED` / `PENDING` (D) |
 
 ---
 
@@ -284,7 +306,21 @@ def reciprocal_rank_fusion(
 
 ## 4. Danh sách vấn đề cần xác nhận với các nhóm và Hoàng Tú
 
-> **Quy ước trạng thái:** `PENDING` (chờ phản hồi), `CONFIRMED` (đã có xác nhận thực tế từ người phụ trách), `BLOCKED` (bị chặn tiến độ). Không tự chuyển sang `CONFIRMED` khi chưa có xác nhận thực tế.
+> **Quy ước trạng thái:**
+> - `PROPOSED`: đề xuất nội bộ của Nhóm C (đã có hướng triển khai/adapter nội bộ).
+> - `CONFIRMED`: chỉ dùng khi đã có xác nhận thực tế từ người hoặc nhóm có trách nhiệm.
+> - `PENDING`: chưa có thông tin xác nhận thực tế.
+> - `BLOCKED`: không thể tiếp tục nếu thiếu quyết định hoặc dữ liệu cần thiết.
+>
+> Không tự chuyển trạng thái `PENDING` sang `CONFIRMED` khi chưa có xác nhận thực tế.
+
+### Thay đổi đề xuất liên quan tới file Hoàng Tú phụ trách (chưa tự ý chỉnh sửa)
+
+Để tránh conflict và tôn trọng phạm vi sở hữu module của Hoàng Tú (`dense_retriever.py`, `prerequisite_expansion.py`, và phần dùng chung `types.py`):
+- **Cần thiết (để đồng bộ hoàn toàn tầng nội bộ sau khi Tú đồng ý):**
+  1. `src/retrieval/types.py` (`validate_corpus`): chấp nhận `chunk_id` (ngoài `id`) và chặn `content=None`/khoảng trắng thay vì `str(doc["content"])` -> `"None"`. Hiện tại `CurriculumRAGRetriever` đã dùng adapter `normalize_knowledge_cards` và cầu nối `"id": doc["chunk_id"]` nên không bị chặn.
+- **Tùy chọn (khuyến nghị sửa nhẹ để tránh lỗi khi không đi qua Graph Adapter):**
+  2. `src/graph/prerequisite_expansion.py` (`get_node_attr`): trả `default` khi thuộc tính node là `None` thay vì `str(None) -> "None"`. Hiện `adapt_prerequisite_graph` và `CurriculumRAGRetriever._safe_graph_attr` đã chủ động phòng vệ trường hợp này.
 
 ### A. Câu hỏi dành cho Nhóm A — Knowledge Cards (`knowledge_cards.json`)
 
