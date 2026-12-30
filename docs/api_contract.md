@@ -65,3 +65,5 @@ result = curriculum_rag_retriever(
 **Tutor Agent**: chỉ gọi `curriculum_rag_retriever(...)`; không phụ thuộc nội bộ BM25/Dense/RRF.
 
 > Đây là giả định của nhóm C; schema thật chưa được nhóm A/B bàn giao.
+> Chi tiết đề xuất thống nhất Document schema, interface khởi tạo `CurriculumRAGRetriever` và danh sách câu hỏi chờ xác nhận (Nhóm A, B, D và Hoàng Tú) xem tại [docs/interface_alignment.md](interface_alignment.md).
+> Trong thời gian chờ dữ liệu chính thức từ Nhóm A, bộ dữ liệu mẫu phát triển Toán THCS nằm tại `data/sample/sample_knowledge_cards.json` (chỉ dùng để phát triển/kiểm thử nội bộ, không phải dữ liệu chính thức).

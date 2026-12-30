@@ -29,9 +29,9 @@ Query -> Text Processing -> BM25  ─┐
 ## 3. Quyết định thiết kế
 
 - **Không tác dụng phụ khi import**: model và dữ liệu chỉ được tải khi gọi.
-- **Document** là `dict` với tối thiểu `id`, `content`; mọi metadata được giữ nguyên qua BM25/Dense/RRF.
+- **Document** là `dict` với tối thiểu `id` (hoặc `chunk_id` ở tầng API) và `content`; mọi metadata được giữ nguyên qua BM25/Dense/RRF. Đề xuất chuẩn hoá Document schema và cơ chế inject retriever chi tiết xem tại [docs/interface_alignment.md](interface_alignment.md) (trạng thái `PENDING` chờ Hoàng Tú xác nhận).
 - **Quy ước cạnh đồ thị**: `A -> B` nghĩa là A là tiên quyết của B.
-- **Dense tuỳ chọn trong API**: không truyền `embedder` thì chỉ chạy BM25.
+- **Dense tuỳ chọn trong API**: không truyền `embedder` (hoặc `dense_retriever` theo đề xuất mở rộng) thì chỉ chạy BM25.
 - **`relevance_score`** là điểm RRF (khoảng nhỏ, chỉ có ý nghĩa so sánh thứ hạng), không phải xác suất.
 
 ## 4. Việc còn mở
