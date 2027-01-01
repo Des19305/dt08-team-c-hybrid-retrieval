@@ -1,0 +1,127 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d1" for="node" attr.name="summary" attr.type="string" />
+  <key id="d0" for="node" attr.name="title" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="algebra.algebraic_fractions">
+      <data key="d0">Phân thức đại số và điều kiện xác định</data>
+      <data key="d1">Biểu thức dạng A/B với A, B là đa thức, điều kiện xác định B khác 0 và tính chất cơ bản của phân thức.</data>
+    </node>
+    <node id="algebra.factoring_polynomials">
+      <data key="d0">Phân tích đa thức thành nhân tử</data>
+      <data key="d1">Biến đổi đa thức thành tích các đa thức bằng đặt nhân tử chung, nhóm hạng tử và hằng đẳng thức.</data>
+    </node>
+    <node id="algebra.identities_cube">
+      <data key="d0">Hằng đẳng thức lập phương, tổng và hiệu hai lập phương</data>
+      <data key="d1">Bốn hằng đẳng thức bậc ba cho (A + B)^3, (A - B)^3, A^3 + B^3 và A^3 - B^3.</data>
+    </node>
+    <node id="algebra.identities_square">
+      <data key="d0">Hằng đẳng thức bình phương và hiệu hai bình phương</data>
+      <data key="d1">Ba hằng đẳng thức bậc hai: bình phương của một tổng, bình phương của một hiệu và hiệu hai bình phương.</data>
+    </node>
+    <node id="algebra.linear_function">
+      <data key="d0">Hàm số bậc nhất và đồ thị đường thẳng</data>
+      <data key="d1">Hàm số y = ax + b (a khác 0) có đồ thị là đường thẳng cắt trục tung tại (0; b) với hệ số góc a.</data>
+    </node>
+    <node id="algebra.polynomials">
+      <data key="d0">Đa thức một biến và bậc của đa thức</data>
+      <data key="d1">Đa thức một biến là tổng các đơn thức cùng biến; bậc là số mũ lớn nhất của biến sau khi thu gọn.</data>
+    </node>
+    <node id="algebra.radical_simplification">
+      <data key="d0">Rút gọn biểu thức chứa căn bậc hai</data>
+      <data key="d1">Biến đổi, phân tích nhân tử và rút gọn biểu thức chứa căn bậc hai kèm điều kiện xác định.</data>
+    </node>
+    <node id="arithmetic.exponents">
+      <data key="d0">Lũy thừa với số mũ tự nhiên của số hữu tỉ</data>
+      <data key="d1">Các quy tắc nhân, chia hai lũy thừa cùng cơ số, lũy thừa của lũy thừa, lũy thừa của tích và x^0 = 1.</data>
+    </node>
+    <node id="arithmetic.gcd_lcm">
+      <data key="d0">Ước chung lớn nhất và Bội chung nhỏ nhất</data>
+      <data key="d1">Tìm ƯCLN, BCNN bằng phân tích thừa số nguyên tố và hệ thức ƯCLN(a, b) * BCNN(a, b) = a * b.</data>
+    </node>
+    <node id="arithmetic.prime_numbers">
+      <data key="d0">Số nguyên tố và hợp số</data>
+      <data key="d1">Số nguyên tố là số tự nhiên lớn hơn 1 chỉ có ước là 1 và chính nó; hợp số có nhiều hơn hai ước.</data>
+    </node>
+    <node id="arithmetic.rational_numbers">
+      <data key="d0">Số hữu tỉ</data>
+      <data key="d1">Số biểu diễn được dưới dạng phân số a/b với a, b là số nguyên và b khác 0.</data>
+    </node>
+    <node id="arithmetic.square_root">
+      <data key="d0">Căn bậc hai số học và hằng đẳng thức căn bậc hai</data>
+      <data key="d1">Định nghĩa căn bậc hai số học của số không âm và hằng đẳng thức sqrt(A^2) = |A|.</data>
+    </node>
+    <node id="equations.linear_inequality">
+      <data key="d0">Bất phương trình bậc nhất một ẩn</data>
+      <data key="d1">Giải bất phương trình bậc nhất bằng quy tắc chuyển vế và quy tắc nhân/chia (đổi chiều khi nhân/chia số âm).</data>
+    </node>
+    <node id="equations.linear_one_var">
+      <data key="d0">Phương trình bậc nhất một ẩn</data>
+      <data key="d1">Phương trình ax + b = 0 (a khác 0) có nghiệm duy nhất x = -b/a, giải bằng quy tắc chuyển vế và nhân/chia.</data>
+    </node>
+    <node id="equations.linear_system">
+      <data key="d0">Hệ phương trình bậc nhất hai ẩn</data>
+      <data key="d1">Giải hệ hai phương trình bậc nhất hai ẩn bằng phương pháp thế hoặc phương pháp cộng đại số.</data>
+    </node>
+    <node id="equations.quadratic_one_var">
+      <data key="d0">Phương trình bậc hai một ẩn</data>
+      <data key="d1">Giải phương trình ax^2 + bx + c = 0 (a khác 0) bằng biệt thức Delta = b^2 - 4ac và công thức nghiệm.</data>
+    </node>
+    <node id="equations.viete_theorem">
+      <data key="d0">Định lý Viète cho phương trình bậc hai một ẩn</data>
+      <data key="d1">Hệ thức tổng và tích hai nghiệm x1 + x2 = -b/a, x1 * x2 = c/a cùng ứng dụng nhẩm nghiệm và biểu thức đối xứng.</data>
+    </node>
+    <node id="geometry.inscribed_angle">
+      <data key="d0">Góc nội tiếp trong đường tròn</data>
+      <data key="d1">Số đo góc nội tiếp bằng nửa số đo cung bị chắn; góc nội tiếp chắn nửa đường tròn là góc vuông 90 độ.</data>
+    </node>
+    <node id="geometry.pythagorean_theorem">
+      <data key="d0">Định lý Pythagore và định lý Pythagore đảo</data>
+      <data key="d1">Trong tam giác vuông có cạnh huyền c và hai cạnh góc vuông a, b thì a^2 + b^2 = c^2 và chiều đảo.</data>
+    </node>
+    <node id="geometry.similar_triangles">
+      <data key="d0">Tam giác đồng dạng</data>
+      <data key="d1">Ba trường hợp đồng dạng (c.c.c, c.g.c, g.g) và tính chất tỉ số chu vi k, tỉ số diện tích k^2.</data>
+    </node>
+    <node id="geometry.thales_theorem">
+      <data key="d0">Định lý Thalès trong tam giác</data>
+      <data key="d1">Đường thẳng song song với một cạnh của tam giác định ra trên hai cạnh còn lại các đoạn thẳng tương ứng tỉ lệ.</data>
+    </node>
+    <node id="geometry.trigonometric_ratios">
+      <data key="d0">Tỉ số lượng giác của góc nhọn</data>
+      <data key="d1">Định nghĩa sin, cos, tan, cot của góc nhọn trong tam giác vuông và các hệ thức lượng giác cơ bản.</data>
+    </node>
+    <edge source="algebra.algebraic_fractions" target="algebra.radical_simplification" />
+    <edge source="algebra.factoring_polynomials" target="algebra.algebraic_fractions" />
+    <edge source="algebra.factoring_polynomials" target="algebra.radical_simplification" />
+    <edge source="algebra.factoring_polynomials" target="equations.quadratic_one_var" />
+    <edge source="algebra.identities_cube" target="algebra.factoring_polynomials" />
+    <edge source="algebra.identities_square" target="algebra.identities_cube" />
+    <edge source="algebra.identities_square" target="algebra.factoring_polynomials" />
+    <edge source="algebra.linear_function" target="equations.linear_system" />
+    <edge source="algebra.polynomials" target="algebra.identities_square" />
+    <edge source="algebra.polynomials" target="algebra.identities_cube" />
+    <edge source="algebra.polynomials" target="algebra.algebraic_fractions" />
+    <edge source="algebra.polynomials" target="equations.linear_one_var" />
+    <edge source="arithmetic.exponents" target="arithmetic.square_root" />
+    <edge source="arithmetic.exponents" target="algebra.polynomials" />
+    <edge source="arithmetic.exponents" target="geometry.pythagorean_theorem" />
+    <edge source="arithmetic.gcd_lcm" target="arithmetic.rational_numbers" />
+    <edge source="arithmetic.prime_numbers" target="arithmetic.gcd_lcm" />
+    <edge source="arithmetic.rational_numbers" target="arithmetic.exponents" />
+    <edge source="arithmetic.rational_numbers" target="algebra.linear_function" />
+    <edge source="arithmetic.rational_numbers" target="equations.linear_one_var" />
+    <edge source="arithmetic.rational_numbers" target="geometry.thales_theorem" />
+    <edge source="arithmetic.square_root" target="algebra.radical_simplification" />
+    <edge source="arithmetic.square_root" target="equations.quadratic_one_var" />
+    <edge source="equations.linear_one_var" target="algebra.linear_function" />
+    <edge source="equations.linear_one_var" target="equations.linear_inequality" />
+    <edge source="equations.linear_one_var" target="equations.linear_system" />
+    <edge source="equations.linear_one_var" target="equations.quadratic_one_var" />
+    <edge source="equations.quadratic_one_var" target="equations.viete_theorem" />
+    <edge source="geometry.pythagorean_theorem" target="geometry.trigonometric_ratios" />
+    <edge source="geometry.pythagorean_theorem" target="geometry.inscribed_angle" />
+    <edge source="geometry.similar_triangles" target="geometry.trigonometric_ratios" />
+    <edge source="geometry.thales_theorem" target="geometry.similar_triangles" />
+  </graph>
+</graphml>
