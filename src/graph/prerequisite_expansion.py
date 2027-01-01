@@ -1,8 +1,9 @@
 """Mở rộng đồ thị tiên quyết 1–2 bước (Prerequisite Graph Expansion).
 
-Quy ước cạnh: ``A -> B`` nghĩa là "A là kỹ năng tiên quyết của B".
-Nạp ``vn_math_kg.graphml`` (nhóm B) được hỗ trợ qua ``from_graphml`` nhưng chưa được kiểm thử
-với dữ liệu thật vì file chưa được bàn giao; schema thuộc tính node (ví dụ ``title``) cần thống nhất với nhóm B.
+Canonical Prerequisite Graph Schema:
+- Đồ thị có hướng ``nx.DiGraph``, node ID là ``skill_id`` (khớp 1-1 với ``knowledge_cards.json``).
+- Thuộc tính node gồm ``title`` và ``summary`` (chuỗi, không để ``None`` thành ``"None"``).
+- Quy ước cạnh: ``A -> B`` nghĩa là ``A`` là kỹ năng tiên quyết của ``B`` (``prerequisite_skill -> target_skill``).
 """
 
 from __future__ import annotations
@@ -30,8 +31,18 @@ class PrerequisiteGraphExpander:
 
     @classmethod
     def from_graphml(cls, path: str) -> "PrerequisiteGraphExpander":
-        """Nạp đồ thị từ file GraphML (ví dụ ``vn_math_kg.graphml``)."""
-        return cls(nx.DiGraph(nx.read_graphml(path)))
+        """Nạp đồ thị có hướng từ file GraphML.
+
+        Raises:
+            ValueError: nếu đồ thị trong file GraphML là đồ thị vô hướng (undirected).
+        """
+        raw = nx.read_graphml(path)
+        if not raw.is_directed():
+            raise ValueError(
+                f"File GraphML {path!r} phải là đồ thị có hướng (directed), "
+                "không hỗ trợ đồ thị vô hướng."
+            )
+        return cls(nx.DiGraph(raw))
 
     def get_prerequisites(
         self, skill_id: str, depth: int = 1, max_nodes: Optional[int] = None
@@ -71,7 +82,15 @@ class PrerequisiteGraphExpander:
         return result
 
     def get_node_attr(self, skill_id: str, attr: str, default: str = "") -> str:
-        """Lấy thuộc tính chuỗi của node (ví dụ ``title``, ``summary``)."""
+        """Lấy thuộc tính chuỗi của node (ví dụ ``title``, ``summary``).
+
+        Nếu ``skill_id`` không tồn tại, thiếu thuộc tính, hoặc giá trị thuộc tính là ``None``
+        thì trả về ``default`` (không chuyển ``None`` thành ``"None"``).
+        """
+        skill_id = str(skill_id)
         if skill_id not in self.graph:
             return default
-        return str(self.graph.nodes[skill_id].get(attr, default))
+        value = self.graph.nodes[skill_id].get(attr)
+        if value is None:
+            return default
+        return str(value)
