@@ -1,0 +1,256 @@
+{
+  "metadata": {
+    "dataset_name": "vn_math_bm25_queries_qrels_v1",
+    "status": "provisional",
+    "review_status": "pending_cross_review_by_tasdus-117",
+    "annotator_count": 1,
+    "is_final_benchmark": false,
+    "corpus_file": "data/bm25_corpus/vn_math_bm25_corpus.json",
+    "total_queries": 25,
+    "relevance_scale": {
+      "2": "Liên quan trực tiếp (trả lời đầy đủ hoặc trọng tâm ý định tìm kiếm)",
+      "1": "Liên quan một phần / bổ trợ trực tiếp cho câu hỏi"
+    },
+    "annotation_policy": "Bộ qrels đang ở trạng thái PROVISIONAL (nhãn sơ bộ do một người gán thủ công dựa trên nội dung thực tế của từng knowledge card trong corpus, chưa được cross-review bởi Nguyễn Chí Hoàng Tú và chưa phải benchmark chính thức của Giai đoạn 6). Không sử dụng BM25 hay bất kỳ retriever nào để tự sinh ground truth; không gán relevant chỉ vì trùng từ khóa bề mặt.",
+    "is_official_team_a_data": false
+  },
+  "queries": [
+    {
+      "query_id": "q01",
+      "query": "định lý Pythagore và định lý đảo",
+      "query_type": "exact_term",
+      "intent": "Tìm phát biểu định lý Pythagore và định lý Pythagore đảo trong tam giác vuông",
+      "relevant_docs": [
+        { "doc_id": "bm25_tri_02", "relevance": 2 }
+      ]
+    },
+    {
+      "query_id": "q02",
+      "query": "bảy hằng đẳng thức đáng nhớ",
+      "query_type": "exact_term",
+      "intent": "Tra cứu đầy đủ 7 hằng đẳng thức đáng nhớ bậc hai và bậc ba",
+      "relevant_docs": [
+        { "doc_id": "bm25_alg_03", "relevance": 2 },
+        { "doc_id": "bm25_alg_05", "relevance": 1 }
+      ]
+    },
+    {
+      "query_id": "q03",
+      "query": "định lý Viète tổng và tích hai nghiệm",
+      "query_type": "exact_term",
+      "intent": "Tìm hệ thức Viète cho tổng và tích hai nghiệm của phương trình bậc hai",
+      "relevant_docs": [
+        { "doc_id": "bm25_eq_03", "relevance": 2 },
+        { "doc_id": "bm25_eq_02", "relevance": 1 }
+      ]
+    },
+    {
+      "query_id": "q04",
+      "query": "dấu hiệu nhận biết hình bình hành",
+      "query_type": "exact_term",
+      "intent": "Tìm năm dấu hiệu nhận biết một tứ giác là hình bình hành",
+      "relevant_docs": [
+        { "doc_id": "bm25_geo_03", "relevance": 2 }
+      ]
+    },
+    {
+      "query_id": "q05",
+      "query": "xác suất thực nghiệm của biến cố",
+      "query_type": "exact_term",
+      "intent": "Hiểu định nghĩa xác suất thực nghiệm k/n qua phép thử lặp",
+      "relevant_docs": [
+        { "doc_id": "bm25_stat_05", "relevance": 2 },
+        { "doc_id": "bm25_stat_03", "relevance": 1 }
+      ]
+    },
+    {
+      "query_id": "q06",
+      "query": "khi nào một số tự nhiên chia hết cho 3 và 9",
+      "query_type": "synonym_paraphrase",
+      "intent": "Tìm quy tắc kiểm tra tính chia hết cho 3 và 9 dựa vào tổng các chữ số",
+      "relevant_docs": [
+        { "doc_id": "bm25_ari_05", "relevance": 2 }
+      ]
+    },
+    {
+      "query_id": "q07",
+      "query": "làm sao biết hai đường thẳng trên đồ thị song song hay cắt nhau",
+      "query_type": "synonym_paraphrase",
+      "intent": "Tìm điều kiện về hệ số góc và tung độ gốc cho vị trí tương đối của hai đường thẳng",
+      "relevant_docs": [
+        { "doc_id": "bm25_fn_04", "relevance": 2 },
+        { "doc_id": "bm25_fn_02", "relevance": 1 }
+      ]
+    },
+    {
+      "query_id": "q08",
+      "query": "cách đổi phép chia hai phân số thành phép nhân",
+      "query_type": "synonym_paraphrase",
+      "intent": "Tìm quy tắc chia phân số bằng cách nhân với phân số nghịch đảo",
+      "relevant_docs": [
+        { "doc_id": "bm25_frac_04", "relevance": 2 },
+        { "doc_id": "bm25_frac_01", "relevance": 1 }
+      ]
+    },
+    {
+      "query_id": "q09",
+      "query": "giá trị nào xuất hiện nhiều nhất và giá trị đứng giữa trong bảng số liệu",
+      "query_type": "synonym_paraphrase",
+      "intent": "Tìm khái niệm mốt và trung vị của mẫu số liệu thống kê",
+      "relevant_docs": [
+        { "doc_id": "bm25_stat_02", "relevance": 2 }
+      ]
+    },
+    {
+      "query_id": "q10",
+      "query": "tính chất hai tiếp tuyến cùng xuất phát từ một điểm ngoài đường tròn",
+      "query_type": "synonym_paraphrase",
+      "intent": "Tìm tính chất hai tiếp tuyến cắt nhau của đường tròn",
+      "relevant_docs": [
+        { "doc_id": "bm25_cir_02", "relevance": 2 }
+      ]
+    },
+    {
+      "query_id": "q11",
+      "query": "số vô tỉ",
+      "query_type": "short_query",
+      "intent": "Tìm định nghĩa số vô tỉ và ví dụ số thập phân vô hạn không tuần hoàn",
+      "relevant_docs": [
+        { "doc_id": "bm25_frac_03", "relevance": 2 }
+      ]
+    },
+    {
+      "query_id": "q12",
+      "query": "trọng tâm tam giác",
+      "query_type": "short_query",
+      "intent": "Tìm tính chất giao điểm ba đường trung tuyến và khoảng cách 2/3 từ đỉnh",
+      "relevant_docs": [
+        { "doc_id": "bm25_tri_04", "relevance": 2 }
+      ]
+    },
+    {
+      "query_id": "q13",
+      "query": "tứ giác nội tiếp",
+      "query_type": "short_query",
+      "intent": "Tìm định nghĩa và điều kiện tổng hai góc đối bằng 180 độ của tứ giác nội tiếp",
+      "relevant_docs": [
+        { "doc_id": "bm25_cir_04", "relevance": 2 }
+      ]
+    },
+    {
+      "query_id": "q14",
+      "query": "căn bậc ba",
+      "query_type": "short_query",
+      "intent": "Tìm định nghĩa và tính chất căn bậc ba của một số thực",
+      "relevant_docs": [
+        { "doc_id": "bm25_sym_04", "relevance": 2 }
+      ]
+    },
+    {
+      "query_id": "q15",
+      "query": "giải thích cách tìm ước chung lớn nhất và bội chung nhỏ nhất bằng phân tích thừa số nguyên tố và hệ thức liên hệ giữa chúng",
+      "query_type": "long_query",
+      "intent": "Tìm quy tắc tìm ƯCLN, BCNN qua thừa số nguyên tố và công thức ƯCLN(a,b)*BCNN(a,b) = a*b",
+      "relevant_docs": [
+        { "doc_id": "bm25_ari_03", "relevance": 2 },
+        { "doc_id": "bm25_ari_04", "relevance": 2 },
+        { "doc_id": "bm25_ari_02", "relevance": 1 }
+      ]
+    },
+    {
+      "query_id": "q16",
+      "query": "khi giải bất phương trình bậc nhất một ẩn mà chia cả hai vế cho một số âm thì chiều bất đẳng thức thay đổi như thế nào",
+      "query_type": "long_query",
+      "intent": "Tìm quy tắc đổi chiều khi nhân hoặc chia hai vế bất phương trình bậc nhất với số âm",
+      "relevant_docs": [
+        { "doc_id": "bm25_eq_05", "relevance": 2 },
+        { "doc_id": "bm25_eq_04", "relevance": 2 }
+      ]
+    },
+    {
+      "query_id": "q17",
+      "query": "nêu sự khác nhau về tính chất hai đường chéo và công thức diện tích giữa hình thoi hình chữ nhật và hình vuông",
+      "query_type": "long_query",
+      "intent": "So sánh tính chất đường chéo và công thức diện tích của hình thoi, hình chữ nhật và hình vuông",
+      "relevant_docs": [
+        { "doc_id": "bm25_geo_04", "relevance": 2 },
+        { "doc_id": "bm25_geo_03", "relevance": 1 }
+      ]
+    },
+    {
+      "query_id": "q18",
+      "query": "cách lập bảng tần số tương đối và lựa chọn giữa biểu đồ cột biểu đồ đoạn thẳng và biểu đồ hình quạt tròn",
+      "query_type": "long_query",
+      "intent": "Tìm công thức tần số tương đối và tiêu chí chọn loại biểu đồ thống kê phù hợp",
+      "relevant_docs": [
+        { "doc_id": "bm25_stat_04", "relevance": 2 }
+      ]
+    },
+    {
+      "query_id": "q19",
+      "query": "điều kiện xác định của phân thức đại số và cách rút gọn",
+      "query_type": "compound_math_term",
+      "intent": "Kiểm tra truy vấn chứa nhiều thuật ngữ ghép: điều kiện xác định, phân thức đại số, rút gọn",
+      "relevant_docs": [
+        { "doc_id": "bm25_alg_04", "relevance": 2 }
+      ]
+    },
+    {
+      "query_id": "q20",
+      "query": "tỉ số lượng giác của góc nhọn trong tam giác vuông",
+      "query_type": "compound_math_term",
+      "intent": "Kiểm tra truy vấn chứa thuật ngữ ghép tỉ số, lượng giác, góc nhọn, tam giác vuông",
+      "relevant_docs": [
+        { "doc_id": "bm25_tri_06", "relevance": 2 }
+      ]
+    },
+    {
+      "query_id": "q21",
+      "query": "góc nội tiếp chắn nửa đường tròn bằng bao nhiêu độ",
+      "query_type": "compound_math_term",
+      "intent": "Kiểm tra truy vấn chứa thuật ngữ ghép góc nội tiếp, đường tròn",
+      "relevant_docs": [
+        { "doc_id": "bm25_cir_03", "relevance": 2 },
+        { "doc_id": "bm25_cir_01", "relevance": 1 }
+      ]
+    },
+    {
+      "query_id": "q22",
+      "query": "hệ phương trình bậc nhất hai ẩn giải bằng phương pháp cộng đại số",
+      "query_type": "compound_math_term",
+      "intent": "Kiểm tra truy vấn chứa hệ phương trình, bậc nhất, đại số",
+      "relevant_docs": [
+        { "doc_id": "bm25_eq_06", "relevance": 2 }
+      ]
+    },
+    {
+      "query_id": "q23",
+      "query": "ax^2 + bx + c = 0 biệt thức \\Delta = b^2 - 4ac",
+      "query_type": "formula_symbol",
+      "intent": "Kiểm tra truy vấn chứa biểu thức đại số và lệnh LaTeX của phương trình bậc hai",
+      "relevant_docs": [
+        { "doc_id": "bm25_eq_02", "relevance": 2 },
+        { "doc_id": "bm25_eq_03", "relevance": 1 }
+      ]
+    },
+    {
+      "query_id": "q24",
+      "query": "hằng đẳng thức \\sqrt{A^2} = |A| và khai phương một tích",
+      "query_type": "formula_symbol",
+      "intent": "Kiểm tra truy vấn chứa lệnh LaTeX \\sqrt và giá trị tuyệt đối |A|",
+      "relevant_docs": [
+        { "doc_id": "bm25_sym_02", "relevance": 2 },
+        { "doc_id": "bm25_sym_03", "relevance": 1 }
+      ]
+    },
+    {
+      "query_id": "q25",
+      "query": "ý nghĩa ký hiệu ∈ ∉ ⊂ ∪ ∩ ≤ ≥ ≠ π △ ∠ trong Toán THCS",
+      "query_type": "formula_symbol",
+      "intent": "Kiểm tra truy vấn chứa tập hợp ký hiệu Toán Unicode",
+      "relevant_docs": [
+        { "doc_id": "bm25_sym_05", "relevance": 2 }
+      ]
+    }
+  ]
+}
