@@ -14,6 +14,12 @@ from typing import Any, Dict, List, Literal, Mapping, Optional, Sequence
 
 from pydantic import BaseModel, Field, field_validator
 
+from .adapters import (
+    adapt_prerequisite_graph,
+    load_prerequisite_graph,
+    normalize_knowledge_card,
+    normalize_knowledge_cards,
+)
 from .graph.prerequisite_expansion import PrerequisiteGraphExpander
 from .retrieval.bm25_retriever import BM25Retriever
 from .retrieval.dense_retriever import DenseRetriever, Embedder
@@ -61,16 +67,17 @@ class RetrieverResponse(BaseModel):
 
 
 def load_knowledge_cards(path: str) -> List[Dict[str, Any]]:
-    """Nạp ``knowledge_cards.json`` (danh sách các object) của nhóm A.
+    """Nạp file JSON knowledge cards nguồn và chuẩn hoá về Canonical Document Schema.
 
-    Schema giả định (CẦN xác nhận với nhóm A): mỗi card có ``chunk_id`` (hoặc ``id``),
-    ``title``, ``content``, ``curriculum_ref``, ``skill_id``, tuỳ chọn ``summary``.
+    Adapter chịu trách nhiệm validate trường bắt buộc (``chunk_id`` hoặc alias ``id``,
+    ``content``) và chuẩn hoá các trường tuỳ chọn bị thiếu/``None`` về chuỗi rỗng ``""``.
+    Không giả định schema chính thức của Nhóm A đã cố định.
     """
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
     if not isinstance(data, list):
         raise ValueError("knowledge_cards.json phải là một danh sách.")
-    return data
+    return normalize_knowledge_cards(data)
 
 
 class CurriculumRAGRetriever:
@@ -92,12 +99,11 @@ class CurriculumRAGRetriever:
         self.graph_depth, self.max_prerequisites = graph_depth, max_prerequisites
         self.graph = graph
 
-        self._docs: List[Dict[str, Any]] = []
-        for c in cards:
-            cid = c.get("chunk_id", c.get("id"))
-            if cid is None:
-                raise ValueError("Mỗi knowledge card cần 'chunk_id' hoặc 'id'.")
-            self._docs.append({**c, "id": str(cid)})
+        canonical_docs = normalize_knowledge_cards(cards)
+        # Gắn thêm khoá nội bộ "id" đồng bộ với "chunk_id" để tương thích BM25Retriever/DenseRetriever hiện tại
+        self._docs: List[Dict[str, Any]] = [
+            {**doc, "id": doc["chunk_id"]} for doc in canonical_docs
+        ]
 
         self._bm25 = BM25Retriever()
         self._bm25.index(self._docs)
@@ -116,9 +122,9 @@ class CurriculumRAGRetriever:
         chunks = [
             RetrievedChunk(
                 chunk_id=r.doc_id,
-                title=str(r.document.get("title", "")),
-                content=str(r.document.get("content", "")),
-                curriculum_ref=str(r.document.get("curriculum_ref", "")),
+                title=r.document.get("title") or "",
+                content=r.document.get("content") or "",
+                curriculum_ref=r.document.get("curriculum_ref") or "",
                 relevance_score=float(r.score),
             )
             for r in fused
@@ -127,6 +133,16 @@ class CurriculumRAGRetriever:
             retrieved_chunks=chunks,
             prerequisite_concepts=self._prerequisites(request) if request.include_prerequisites else [],
         )
+
+    def _safe_graph_attr(self, skill_id: str, attr: str) -> str:
+        if self.graph is None:
+            return ""
+        nx_graph = getattr(self.graph, "graph", None)
+        if nx_graph is not None and skill_id in nx_graph:
+            raw = nx_graph.nodes[skill_id].get(attr)
+            return "" if raw is None else str(raw).strip()
+        raw = self.graph.get_node_attr(skill_id, attr, "")
+        return "" if raw is None else str(raw).strip()
 
     def _prerequisites(self, request: RetrieverRequest) -> List[PrerequisiteConcept]:
         if self.graph is None:
@@ -137,12 +153,15 @@ class CurriculumRAGRetriever:
         out: List[PrerequisiteConcept] = []
         for item in found:
             sid = str(item["skill_id"])
-            card = next((d for d in self._docs if str(d.get("skill_id")) == sid), None)
-            title = (card or {}).get("title") or self.graph.get_node_attr(sid, "title", sid)
-            summary = (card or {}).get("summary") or (card or {}).get("content") or self.graph.get_node_attr(
-                sid, "summary"
+            card = next((d for d in self._docs if d.get("skill_id") == sid), None)
+            title = (card or {}).get("title") or self._safe_graph_attr(sid, "title") or sid
+            summary = (
+                (card or {}).get("summary")
+                or (card or {}).get("content")
+                or self._safe_graph_attr(sid, "summary")
+                or ""
             )
-            out.append(PrerequisiteConcept(skill_id=sid, title=str(title), summary=str(summary)))
+            out.append(PrerequisiteConcept(skill_id=sid, title=title, summary=summary))
         return out
 
 

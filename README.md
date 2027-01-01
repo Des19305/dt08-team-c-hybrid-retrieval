@@ -164,8 +164,9 @@ BM25 Retrieval        Dense Retrieval
 ```text
 ├── README.md, requirements.txt, .gitignore, pytest.ini
 ├── configs/retrieval_config.yaml     # Tham số mặc định (có chú thích tiếng Việt)
-├── data/                             # Dữ liệu (README + sample/ trống)
+├── data/                             # Dữ liệu (README + sample/sample_knowledge_cards.json)
 ├── src/
+│   ├── adapters.py                   # Card Adapter & Graph Adapter (External -> Canonical Schema)
 │   ├── retriever_api.py              # API tích hợp + schema Pydantic
 │   ├── retrieval/                    # bm25_retriever, dense_retriever, rrf_fusion, types
 │   ├── graph/prerequisite_expansion.py
@@ -216,6 +217,32 @@ result = curriculum_rag_retriever(
 ```
 
 Chi tiết hợp đồng: [docs/api_contract.md](docs/api_contract.md). Dữ liệu trong ví dụ chỉ để minh hoạ.
+
+### 10.1. Chạy thử với bộ dữ liệu mẫu Toán THCS
+
+Trong thời gian chờ dữ liệu chính thức từ Nhóm A, bạn có thể chạy thử pipeline với bộ dữ liệu mẫu tại `data/sample/sample_knowledge_cards.json` (24 knowledge cards Toán THCS lớp 6–9). **Lưu ý:** đây chỉ là dữ liệu mẫu phục vụ phát triển và kiểm thử nội bộ của Nhóm C, **không phải** dữ liệu chính thức của Nhóm A.
+
+```python
+from src.graph.prerequisite_expansion import PrerequisiteGraphExpander
+from src.retriever_api import CurriculumRAGRetriever, curriculum_rag_retriever, load_knowledge_cards
+
+cards = load_knowledge_cards("data/sample/sample_knowledge_cards.json")
+graph = PrerequisiteGraphExpander.from_edges([
+    ("arithmetic.rational_numbers", "equations.linear_one_var"),
+    ("equations.linear_one_var", "equations.quadratic_one_var"),
+])
+retriever = CurriculumRAGRetriever(cards, graph=graph, graph_depth=2)
+
+result = curriculum_rag_retriever(
+    {
+        "query": "công thức nghiệm phương trình bậc hai",
+        "skill_id": "equations.quadratic_one_var",
+        "mode": "concept_lookup",
+        "include_prerequisites": True,
+    },
+    retriever,
+)
+```
 
 ## 11. Tiến độ phát triển
 
